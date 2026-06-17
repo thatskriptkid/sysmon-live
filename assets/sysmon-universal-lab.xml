@@ -1,0 +1,45 @@
+<Sysmon schemaversion="4.90">
+  <HashAlgorithms>SHA256</HashAlgorithms>
+  <DnsLookup>true</DnsLookup>
+
+  <EventFiltering>
+    <!-- Always useful and usually manageable volume. -->
+    <ProcessCreate onmatch="include">
+      <Image condition="contains">\</Image>
+    </ProcessCreate>
+    <ProcessTerminate onmatch="include">
+      <Image condition="contains">\</Image>
+    </ProcessTerminate>
+    <NetworkConnect onmatch="include">
+      <Image condition="contains">\</Image>
+    </NetworkConnect>
+    <DnsQuery onmatch="include">
+      <Image condition="contains">\</Image>
+    </DnsQuery>
+
+    <!-- Noisier categories. Use this config for short analysis windows. -->
+    <FileCreate onmatch="include">
+      <Image condition="contains">\</Image>
+    </FileCreate>
+    <FileCreateTime onmatch="include">
+      <Image condition="contains">\</Image>
+    </FileCreateTime>
+    <FileDeleteDetected onmatch="include">
+      <Image condition="contains">\</Image>
+    </FileDeleteDetected>
+    <FileDelete onmatch="include">
+      <Image condition="contains">\</Image>
+    </FileDelete>
+    <RegistryEvent onmatch="include">
+      <Image condition="contains">\</Image>
+    </RegistryEvent>
+
+    <!-- Useful for injection/handle-access analysis, but can be noisy. -->
+    <CreateRemoteThread onmatch="include">
+      <SourceImage condition="contains">\</SourceImage>
+    </CreateRemoteThread>
+    <ProcessAccess onmatch="include">
+      <SourceImage condition="contains">\</SourceImage>
+    </ProcessAccess>
+  </EventFiltering>
+</Sysmon>

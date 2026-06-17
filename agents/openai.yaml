@@ -1,0 +1,3 @@
+display_name: Sysmon Live
+short_description: Set up and use a Sysmon-backed MCP server for live Windows process analysis.
+default_prompt: Set up sysmon-live MCP and analyze a Windows process with temporary Sysmon configs.

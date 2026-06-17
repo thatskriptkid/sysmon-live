@@ -1,0 +1,19 @@
+<Sysmon schemaversion="4.90">
+  <HashAlgorithms>SHA256</HashAlgorithms>
+  <DnsLookup>true</DnsLookup>
+
+  <EventFiltering>
+    <ProcessCreate onmatch="include">
+      <Image condition="contains">\</Image>
+    </ProcessCreate>
+    <ProcessTerminate onmatch="include">
+      <Image condition="contains">\</Image>
+    </ProcessTerminate>
+    <NetworkConnect onmatch="include">
+      <Image condition="contains">\</Image>
+    </NetworkConnect>
+    <DnsQuery onmatch="include">
+      <Image condition="contains">\</Image>
+    </DnsQuery>
+  </EventFiltering>
+</Sysmon>

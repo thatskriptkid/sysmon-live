@@ -1,0 +1,45 @@
+<Sysmon schemaversion="4.90">
+  <HashAlgorithms>SHA256</HashAlgorithms>
+  <DnsLookup>true</DnsLookup>
+
+  <EventFiltering>
+    <RuleGroup name="notepadpp-process-create" groupRelation="or">
+      <ProcessCreate onmatch="include">
+        <ParentImage condition="is">C:\Program Files\Notepad++\notepad++.exe</ParentImage>
+        <Image condition="is">C:\Program Files\Notepad++\notepad++.exe</Image>
+      </ProcessCreate>
+    </RuleGroup>
+
+    <ProcessTerminate onmatch="include">
+      <Image condition="is">C:\Program Files\Notepad++\notepad++.exe</Image>
+    </ProcessTerminate>
+
+    <NetworkConnect onmatch="include">
+      <Image condition="is">C:\Program Files\Notepad++\notepad++.exe</Image>
+    </NetworkConnect>
+
+    <DnsQuery onmatch="include">
+      <Image condition="is">C:\Program Files\Notepad++\notepad++.exe</Image>
+    </DnsQuery>
+
+    <FileCreate onmatch="include">
+      <Image condition="is">C:\Program Files\Notepad++\notepad++.exe</Image>
+    </FileCreate>
+
+    <FileCreateTime onmatch="include">
+      <Image condition="is">C:\Program Files\Notepad++\notepad++.exe</Image>
+    </FileCreateTime>
+
+    <FileDeleteDetected onmatch="include">
+      <Image condition="is">C:\Program Files\Notepad++\notepad++.exe</Image>
+    </FileDeleteDetected>
+
+    <FileDelete onmatch="include">
+      <Image condition="is">C:\Program Files\Notepad++\notepad++.exe</Image>
+    </FileDelete>
+
+    <RegistryEvent onmatch="include">
+      <Image condition="is">C:\Program Files\Notepad++\notepad++.exe</Image>
+    </RegistryEvent>
+  </EventFiltering>
+</Sysmon>
